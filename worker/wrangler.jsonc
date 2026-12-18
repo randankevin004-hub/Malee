@@ -1,0 +1,24 @@
+{
+  "$schema": "https://www.schemastore.org/wrangler.json",
+  "name": "malee-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-18",
+  "preview_urls": false,
+  "vars": {
+    "DARAJA_ENV": "sandbox",
+    "DARAJA_TRANSACTION_TYPE": "CustomerPayBillOnline",
+    "DARAJA_BUSINESS_SHORTCODE": "174379",
+    "MPESA_TILL_NUMBER": "174379",
+    "SANDBOX_TEST_AMOUNT": "10",
+    "API_PUBLIC_URL": "https://malee-api.ryleekigarde.workers.dev",
+    "ALLOWED_ORIGINS": "https://malee.co.ke,https://www.malee.co.ke"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "malee-orders",
+      "database_id": "f123ed37-2674-477f-8c38-a27692e4e679",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

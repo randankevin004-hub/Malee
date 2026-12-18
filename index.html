@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MALEE — Tech You Need. Prices You'll Love.</title>
-<meta name="description" content="MALEE — affordable electronics and gadgets in Kenya. LED lights, earphones, selfie sticks, chargers, cables and more. Fast delivery, pay with M-Pesa.">
+<meta name="description" content="Shop MALEE’s Crystal Desk Lamp in Kenya. More everyday tech and accessories are coming soon.">
 <meta name="theme-color" content="#0f9d8d">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f9d8d'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial,sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
@@ -37,7 +37,7 @@
   --bottomnav-h:60px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);}
 body{
   font-family:'Inter',system-ui,-apple-system,sans-serif;
   color:var(--ink);
@@ -367,12 +367,16 @@ input,select,textarea{font:inherit;color:inherit;}
 .contact-ico{width:42px;height:42px;border-radius:11px;background:var(--teal-lighter);color:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .contact-ico svg{width:19px;height:19px;}
 .contact-info-card b{display:block;font-size:14px;margin-bottom:2px;}
-.contact-info-card span{font-size:13px;color:var(--muted);}
+.contact-info-card span,.contact-info-card a{font-size:13px;color:var(--muted);display:block;}
+.contact-info-card a:hover{color:var(--teal);}
 .map-box{margin-top:18px;height:180px;border-radius:var(--radius);background:linear-gradient(135deg,var(--teal-light),var(--teal-lighter));display:flex;align-items:center;justify-content:center;color:var(--teal-dark);font-weight:700;font-size:13px;border:1px solid var(--border);}
 
 /* Toast */
 .toast-wrap{position:fixed;top:80px;right:20px;z-index:400;display:flex;flex-direction:column;gap:10px;}
 @media(max-width:640px){.toast-wrap{right:12px;left:12px;top:auto;bottom:calc(var(--bottomnav-h) + 14px);}}
+@media(max-width:640px){.btn{min-height:44px;padding:11px 18px}.icon-btn,.prod-fav{min-width:44px;min-height:44px}.prod-fav{width:44px;height:44px}.prod-grid{gap:10px}.prod-body{padding:10px 10px 12px}.prod-name{font-size:13px;min-height:34px}.prod-add{min-height:42px;padding:9px 8px;font-size:12px}.hero-grid{padding:22px 0}.hero-copy h1{font-size:30px}.hero-art{min-height:170px}.section{padding:32px 0}.form-card,.summary-card{padding:16px}.summary-card{position:static}.cart-item{grid-template-columns:60px minmax(0,1fr) auto;gap:9px}.cart-item img{width:60px;height:60px}.cart-item-right{gap:6px}.track-search{flex-direction:column}.track-search .btn{width:100%}}
+@media(hover:none){.prod-card:hover,.cat-card:hover,.btn-primary:hover{transform:none;box-shadow:none}}
+.summary-card .btn-block{width:auto;min-width:0;min-height:44px;margin-left:auto;padding:8px 14px;font-size:13px;}
 .toast{background:var(--ink);color:#fff;padding:13px 18px;border-radius:11px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);animation:toastin .25s ease;min-width:240px;}
 .toast svg{width:18px;height:18px;color:var(--teal-light);flex-shrink:0;}
 @keyframes toastin{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
@@ -525,14 +529,14 @@ const CAT_IMAGES = {
 };
 
 const PRODUCTS = [
-  {id:1,slug:'rgb-led-strip-5m',name:'RGB LED Strip Light 5M',cat:'led-lights',price:999,old:1299,rating:4.6,reviews:212,stock:34,img:'products/LED strip light.png',desc:'Transform any room with vibrant, app-controlled RGB lighting. 5 metres of flexible strip with adhesive backing — perfect for bedrooms, gaming setups and shelves.',features:['16 million colours + music sync mode','Remote & app control (Bluetooth)','Easy self-adhesive install, cuttable strip','12V safe, low power draw']},
-  {id:2,slug:'wireless-earbuds-pro',name:'Wireless Earbuds Pro',cat:'earphones',price:1499,old:1899,rating:4.7,reviews:341,stock:19,img:'products/earpods.png',desc:'True wireless earbuds with punchy bass, touch controls and a compact charging case that gives you all-day playtime.',features:['Up to 24hrs playtime with case','Touch controls, voice assistant ready','IPX4 sweat & splash resistant','Bluetooth 5.3, low-latency mode']},
-  {id:3,slug:'selfie-stick-tripod',name:'Selfie Stick Tripod',cat:'selfie-sticks',price:699,old:999,rating:4.5,reviews:203,stock:28,img:'products/selfie sticks.png',desc:'2-in-1 extendable selfie stick and tripod with Bluetooth remote — great for vlogging, TikToks and group shots.',features:['Extends up to 1.1m','Detachable Bluetooth shutter remote','Sturdy fold-out tripod legs','Fits phones 55–90mm wide']},
-  {id:4,slug:'fast-charger-20w',name:'Fast Charger 20W',cat:'chargers',price:599,old:799,rating:4.6,reviews:267,stock:52,img:'products/chargers.png',desc:'Charge your phone up to 3x faster with 20W PD fast charging — safe for daily use with overcharge protection.',features:['20W USB-C Power Delivery','Compatible with most phones','Built-in surge protection','Compact wall design']},
-  {id:5,slug:'usb-c-cable-1m',name:'USB-C Fast Charging Cable 1M',cat:'cables',price:249,old:349,rating:4.5,reviews:189,stock:80,img:'products/cables.png',desc:'Braided USB-C cable rated for fast charging and data transfer — built to survive daily bends and tugs.',features:['Braided nylon, tangle resistant','Supports fast charge + data sync','1 metre length','5000+ bend life tested']},
-  {id:6,slug:'phone-cooler',name:'Phone Cooler',cat:'gadgets',price:799,old:999,rating:4.4,reviews:85,stock:25,img:'products/phone cooler.png',desc:'Keep your phone cool during gaming or heavy use with this portable semiconductor cooler.',features:['Semiconductor cooling technology','Universal clip fits most phones','USB powered, plug & play','Silent operation']},
-  {id:7,slug:'crystal-desk-lamp',name:'Crystal Desk Lamp',cat:'gadgets',price:1299,old:1599,rating:4.6,reviews:92,stock:18,img:'products/crystal desk lamp.png',desc:'Elegant crystal desk lamp with touch dimming and adjustable color temperature for work or study.',features:['Touch dimming with 3 brightness levels','Adjustable color temperature (warm/cool)','Crystal base with premium finish','USB-C powered']},
-  {id:8,slug:'crystal-desk-lamp-2',name:'Crystal Desk Lamp Mini',cat:'gadgets',price:899,old:1199,rating:4.5,reviews:67,stock:22,img:'products/crystal desk lamp 2.png',desc:'Compact crystal desk lamp with touch controls — perfect for bedside or small desks.',features:['Touch control with 3 brightness levels','Warm white LED','Crystal finish','Battery powered (rechargeable)']},
+  {id:1,slug:'rgb-led-strip-5m',name:'RGB LED Strip Light 5M',cat:'led-lights',price:999,old:1299,stock:0,img:'products/LED strip light.png',desc:'Transform any room with vibrant, app-controlled RGB lighting. 5 metres of flexible strip with adhesive backing — perfect for bedrooms, gaming setups and shelves.',features:['16 million colours + music sync mode','Remote & app control (Bluetooth)','Easy self-adhesive install, cuttable strip','12V safe, low power draw']},
+  {id:2,slug:'wireless-earbuds-pro',name:'Wireless Earbuds Pro',cat:'earphones',price:1499,old:1899,stock:0,img:'products/earpods.png',desc:'True wireless earbuds with punchy bass, touch controls and a compact charging case that gives you all-day playtime.',features:['Up to 24hrs playtime with case','Touch controls, voice assistant ready','IPX4 sweat & splash resistant','Bluetooth 5.3, low-latency mode']},
+  {id:3,slug:'selfie-stick-tripod',name:'Selfie Stick Tripod',cat:'selfie-sticks',price:699,old:999,stock:0,img:'products/selfie sticks.png',desc:'2-in-1 extendable selfie stick and tripod with Bluetooth remote — great for vlogging, TikToks and group shots.',features:['Extends up to 1.1m','Detachable Bluetooth shutter remote','Sturdy fold-out tripod legs','Fits phones 55–90mm wide']},
+  {id:4,slug:'fast-charger-20w',name:'Fast Charger 20W',cat:'chargers',price:599,old:799,stock:0,img:'products/chargers.png',desc:'Charge your phone up to 3x faster with 20W PD fast charging — safe for daily use with overcharge protection.',features:['20W USB-C Power Delivery','Compatible with most phones','Built-in surge protection','Compact wall design']},
+  {id:5,slug:'usb-c-cable-1m',name:'USB-C Fast Charging Cable 1M',cat:'cables',price:249,old:349,stock:0,img:'products/cables.png',desc:'Braided USB-C cable rated for fast charging and data transfer — built to survive daily bends and tugs.',features:['Braided nylon, tangle resistant','Supports fast charge + data sync','1 metre length','5000+ bend life tested']},
+  {id:6,slug:'phone-cooler',name:'Phone Cooler',cat:'gadgets',price:799,old:999,stock:0,img:'products/phone cooler.png',desc:'Keep your phone cool during gaming or heavy use with this portable semiconductor cooler.',features:['Semiconductor cooling technology','Universal clip fits most phones','USB powered, plug & play','Silent operation']},
+  {id:7,slug:'crystal-desk-lamp',name:'Crystal Desk Lamp',cat:'gadgets',price:1299,old:1599,stock:1,img:'products/crystal desk lamp.png',desc:'Elegant crystal desk lamp with touch dimming and adjustable color temperature for work or study.',features:['Touch dimming with 3 brightness levels','Adjustable color temperature (warm/cool)','Crystal base with premium finish','USB-C powered']},
+  {id:8,slug:'crystal-desk-lamp-2',name:'Crystal Desk Lamp Mini',cat:'gadgets',price:899,old:1199,stock:0,img:'products/crystal desk lamp 2.png',desc:'Compact crystal desk lamp with touch controls — perfect for bedside or small desks.',features:['Touch control with 3 brightness levels','Warm white LED','Crystal finish','Battery powered (rechargeable)']},
 ];
 
 const CAT_ICONS = {
@@ -572,25 +576,33 @@ const ICO = {
 /* =========================================================
    State + persistence
 ========================================================= */
-const KEY_CART='malee_cart', KEY_WISH='malee_wishlist', KEY_ORDERS='malee_orders';
-let cart = JSON.parse(localStorage.getItem(KEY_CART) || '[]');
-let wishlist = JSON.parse(localStorage.getItem(KEY_WISH) || '[]');
-let orders = JSON.parse(localStorage.getItem(KEY_ORDERS) || '[]');
+const API_BASE='https://malee-api.ryleekigarde.workers.dev';
+const KEY_CART='malee_cart', KEY_WISH='malee_wishlist', KEY_ORDERS='malee_orders', KEY_PHONE='malee_checkout_phone';
+let reviewData={};
+function readStored(key, fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback;}catch{return fallback;}}
+let cart = (Array.isArray(readStored(KEY_CART, []))?readStored(KEY_CART, []):[]).filter(i=>i&&Number.isInteger(i.id)&&Number.isInteger(i.qty)&&i.qty>0&&findProduct(i.id)?.stock>0).map(i=>({...i,qty:Math.min(i.qty,findProduct(i.id).stock)}));
+let wishlist = (Array.isArray(readStored(KEY_WISH, []))?readStored(KEY_WISH, []):[]).filter(id=>findProduct(id));
+let orders = (Array.isArray(readStored(KEY_ORDERS, []))?readStored(KEY_ORDERS, []):[]).filter(o=>o&&typeof o.id==='string'&&Number.isFinite(o.time));
 let uiState = {mobileFiltersOpen:false, drawerOpen:false};
 
-function saveCart(){localStorage.setItem(KEY_CART, JSON.stringify(cart));}
-function saveWish(){localStorage.setItem(KEY_WISH, JSON.stringify(wishlist));}
-function saveOrders(){localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));}
+function saveCart(){try{localStorage.setItem(KEY_CART, JSON.stringify(cart));}catch{toast('Browser storage is unavailable; your cart may not be saved.','info');}}
+function saveWish(){try{localStorage.setItem(KEY_WISH, JSON.stringify(wishlist));}catch{toast('Browser storage is unavailable; your wishlist may not be saved.','info');}}
+function saveOrders(){try{localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));return true;}catch{return false;}}
 function cartCount(){return cart.reduce((s,i)=>s+i.qty,0);}
 function cartTotal(){return cart.reduce((s,i)=>{const p=PRODUCTS.find(p=>p.id===i.id);return s+(p?p.price*i.qty:0);},0);}
 function fmt(n){return 'KSh ' + n.toLocaleString('en-KE');}
 function findProduct(id){return PRODUCTS.find(p=>p.id===Number(id));}
 function catName(id){const c=CATS.find(c=>c.id===id);return c?c.name:id;}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function reviewSummary(id){const data=reviewData[id];return data?.count?`${ICO.star} ${data.average} <span>(${data.count})</span>`:'<span class="no-reviews">No reviews yet</span>';}
+async function loadReviewData(){try{const response=await fetch(`${API_BASE}/api/reviews?productId=7`);if(!response.ok)return;reviewData[7]=await response.json();render();}catch{/* Reviews remain unavailable until the API can be reached. */}}
 
 function addToCart(id, qty=1){
   id=Number(id);
+  const product=findProduct(id);
+  if(!product || !Number.isInteger(qty) || qty<1 || product.stock<1) return;
   const existing = cart.find(i=>i.id===id);
-  if(existing){existing.qty+=qty;} else {cart.push({id,qty});}
+  if(existing){existing.qty=Math.min(product.stock,existing.qty+qty);} else {cart.push({id,qty:Math.min(product.stock,qty)});}
   saveCart();
   const p=findProduct(id);
   toast(`${p.name} added to cart`, 'cart');
@@ -603,7 +615,7 @@ function removeFromCart(id){
 function setQty(id, qty){
   const item = cart.find(i=>i.id===Number(id));
   if(!item) return;
-  item.qty = Math.max(1, qty);
+  item.qty = Math.min(findProduct(id)?.stock || 1, Math.max(1, qty));
   saveCart(); render();
 }
 function toggleWish(id){
@@ -634,7 +646,7 @@ function parseHash(){
   const params = new URLSearchParams(qs||'');
   return {path: path==='' ? '/' : path, params};
 }
-window.addEventListener('hashchange', ()=>{window.scrollTo(0,0); render();});
+window.addEventListener('hashchange', ()=>{window.scrollTo(0,0); render(); document.getElementById('main')?.focus();});
 
 /* =========================================================
    Shared chrome: header / drawer / bottom nav / footer
@@ -643,7 +655,7 @@ function headerHTML(activePath){
   const navLink = (href,label)=>`<a href="#${href}" class="${activePath===href?'active':''}">${label}</a>`;
   return `
   <header class="header">
-    <div class="header-top"><span class="announcement">${ICO.truck}<span>Free delivery on orders over KSh 999!</span></span></div>
+    <div class="header-top"><span class="announcement">${ICO.truck}<span>Free delivery on orders of KSh 3,000 or more</span></span></div>
     <div class="container header-row">
       <div style="display:flex;align-items:center;gap:26px;">
         <a href="#/" class="logo">MALEE</a>
@@ -718,11 +730,11 @@ function footerHTML(){
       <div class="footer-grid">
         <div>
           <div class="footer-logo">MALEE<span>.</span></div>
-          <p class="desc">Affordable everyday tech for Kenya — LED lighting, audio, chargers and accessories, delivered fast with M-Pesa payments.</p>
+          <p class="desc">MALEE’s Crystal Desk Lamp is available now. More everyday tech for Kenya is coming soon.</p>
           <div class="footer-social">
             <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2h3.2c.3 1.8 1.6 3.3 3.8 3.6v3.2c-1.4 0-2.7-.4-3.8-1.2v6.6a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.3a2.6 2.6 0 1 0 1.8 2.5V2Z"/></svg></a>
-            <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.9-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+            <a href="https://www.tiktok.com/@malee_0244" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2h3.2c.3 1.8 1.6 3.3 3.8 3.6v3.2c-1.4 0-2.7-.4-3.8-1.2v6.6a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.3a2.6 2.6 0 1 0 1.8 2.5V2Z"/></svg></a>
+            <a href="https://wa.me/254708063827" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.9-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.7 1.9.8 2 .1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
           </div>
         </div>
         <div>
@@ -745,14 +757,14 @@ function footerHTML(){
           <h4>Get in touch</h4>
           <ul>
             <li style="color:#9db0ac;font-size:13.5px;">Nairobi CBD &amp; Ongata Rongai, Kenya</li>
-            <li style="color:#9db0ac;font-size:13.5px;">+254 700 000 000</li>
-            <li style="color:#9db0ac;font-size:13.5px;">hello@malee.co.ke</li>
+            <li><a href="tel:+254708063827">+254 708 063 827</a></li>
+            <li><a href="mailto:hello@malee.co.ke">hello@malee.co.ke</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} MALEE. All rights reserved.</span>
-        <div class="pay-icons"><span>M-Pesa</span><span>Cash on Delivery</span></div>
+          <div class="pay-icons"><span>M-Pesa STK Push</span></div>
       </div>
     </div>
   </footer>`;
@@ -761,16 +773,21 @@ function footerHTML(){
 /* =========================================================
    Page renderers
 ========================================================= */
+function reviewSection(productId){
+  const data=reviewData[productId];
+  if(!data?.reviews?.length) return `<div class="review-grid"><div class="review-card"><p>No verified reviews yet. Reviews are available after a paid purchase.</p></div></div>`;
+  return `<div class="review-grid">${data.reviews.map(r=>`<article class="review-card"><div class="review-stars">${Array(r.rating).fill(ICO.star).join('')}</div><p>“${escapeHTML(r.review_text)}”</p><div class="review-who"><div class="review-avatar">${escapeHTML((r.display_name||'C')[0].toUpperCase())}</div><div><b>${escapeHTML(r.display_name)}</b><span>Verified purchase</span></div></div></article>`).join('')}</div>`;
+}
 function pageHome(){
-  const featured = PRODUCTS.slice(0, 4);
-  const deals = PRODUCTS.filter(p=>p.old).slice(0,4);
+  const featured = PRODUCTS.filter(p=>p.stock>0);
+  const deals = PRODUCTS.filter(p=>p.stock>0 && p.old);
   return `
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <h1>Tech you need.<span class="accent">Prices you'll love.</span></h1>
-        <p>Quality gadgets and accessories at the best prices in Kenya — from LED lighting to earphones, delivered to your door.</p>
-        <a href="#/shop" class="btn btn-primary">Shop Now ${ICO.arrow}</a>
+        <h1>Crystal Desk Lamp.<span class="accent">Light up your space.</span></h1>
+        <p>A touch of elegance for your desk or bedside. The Crystal Desk Lamp is available now for KSh 1,299.</p>
+        <a href="#/product/7" class="btn btn-primary">Shop the Crystal Desk Lamp ${ICO.arrow}</a>
         <ul class="hero-trust">
           <li>${ICO.truck}<div><b>Fast Delivery</b>Across Kenya</div></li>
           <li>${ICO.lock}<div><b>Secure Payments</b>Pay with M-Pesa</div></li>
@@ -779,7 +796,7 @@ function pageHome(){
       </div>
       <div class="hero-art">
         <div class="dots"></div>
-        <img src="assets/malee-hero-products.png" alt="MALEE featured gadgets — LED strip light, tripod, earbuds and charger">
+        <img src="products/crystal desk lamp.png" alt="Crystal Desk Lamp, available now from MALEE" fetchpriority="high" decoding="async">
       </div>
     </div>
   </section>
@@ -812,35 +829,21 @@ function pageHome(){
   <section class="section container">
     <div class="promo-strip">
       <div>
-        <h3>Weekend Deals — up to 30% off</h3>
-        <p>Selected LED lights, earbuds &amp; chargers. While stocks last.</p>
+        <h3>Meet your new desk lamp</h3>
+        <p>The Crystal Desk Lamp is in stock and ready to order.</p>
       </div>
-      <a href="#/deals" class="btn btn-primary">Shop Deals ${ICO.arrow}</a>
+      <a href="#/product/7" class="btn btn-primary">Shop the Lamp ${ICO.arrow}</a>
     </div>
   </section>
 
   <section class="section container" aria-labelledby="deals-head">
-    <div class="section-head"><h2 id="deals-head">Trending Deals</h2><a href="#/deals" class="link-view-all">View all ${ICO.arrow}</a></div>
+    <div class="section-head"><h2 id="deals-head">Available Now</h2><a href="#/shop" class="link-view-all">View all ${ICO.arrow}</a></div>
     <div class="prod-grid">${deals.map(productCard).join('')}</div>
   </section>
 
   <section class="section container" aria-labelledby="rev-head">
-    <div class="section-head"><h2 id="rev-head">What customers say</h2></div>
-    <div class="review-grid">
-      ${[
-        {n:'Achieng M.',t:'Ongata Rongai',r:'Ordered the LED strip lights on a Tuesday, had them by Thursday. Quality is way better than I expected for the price!'},
-        {n:'Brian K.',t:'Nairobi CBD',r:'The wireless earbuds sound amazing and the case looks premium. M-Pesa checkout was smooth and fast.'},
-        {n:'Faith W.',t:'Kikuyu',r:'Bought the selfie stick tripod for my TikTok videos — sturdy, easy to use, and shipping was quick.'},
-      ].map(rv=>`
-        <div class="review-card">
-          <div class="review-stars">${'★'.repeat(5).split('').map(()=>ICO.star).join('')}</div>
-          <p>"${rv.r}"</p>
-          <div class="review-who">
-            <div class="review-avatar">${rv.n[0]}</div>
-            <div><b>${rv.n}</b><span>${rv.t}</span></div>
-          </div>
-        </div>`).join('')}
-    </div>
+    <div class="section-head"><h2 id="rev-head">Verified customer reviews</h2></div>
+    ${reviewSection(7)}
   </section>
 
   <section class="section container">
@@ -858,23 +861,24 @@ function pageHome(){
 
 function productCard(p){
   const discount = p.old ? Math.round((1-p.price/p.old)*100) : 0;
+  const inStock = p.stock > 0;
   const isWish = wishlist.includes(p.id);
   return `
   <div class="prod-card">
     <a href="#/product/${p.id}" class="prod-thumb" aria-label="${p.name}">
-      ${discount>0?`<span class="prod-tag">-${discount}%</span>`:''}
+      ${!inStock?'<span class="prod-tag out">Sold out</span>':discount>0?`<span class="prod-tag">-${discount}%</span>`:''}
       <img src="${p.img}" alt="${p.name}" loading="lazy">
     </a>
     <button class="prod-fav ${isWish?'active':''}" data-fav="${p.id}" data-action="toggle-wish" data-id="${p.id}" aria-label="Add to wishlist">${isWish?ICO.heartfill:ICO.heart}</button>
     <div class="prod-body">
       <span class="prod-cat">${catName(p.cat)}</span>
       <a href="#/product/${p.id}" class="prod-name">${p.name}</a>
-      <div class="prod-rating">${ICO.star} ${p.rating} <span>(${p.reviews})</span></div>
+      <div class="prod-rating">${reviewSummary(p.id)}</div>
       <div class="prod-price-row">
         <span class="prod-price">${fmt(p.price)}</span>
         ${p.old?`<span class="prod-oldprice">${fmt(p.old)}</span>`:''}
       </div>
-      <button class="prod-add" data-action="add-cart" data-id="${p.id}">${ICO.cart} Add to cart</button>
+      <button class="prod-add" data-action="add-cart" data-id="${p.id}" ${inStock?'':`disabled aria-label="${p.name} is sold out"`}>${inStock?`${ICO.cart} Add to cart`:'Sold out'}</button>
     </div>
   </div>`;
 }
@@ -891,9 +895,10 @@ function pageShop(params){
   if(q) list = list.filter(p=>p.name.toLowerCase().includes(q));
   if(maxPrice) list = list.filter(p=>p.price<=Number(maxPrice));
   if(dealsOnly) list = list.filter(p=>p.old);
-  if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
-  else if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
-  else if(sort==='rating') list.sort((a,b)=>b.rating-a.rating);
+  if(sort==='price-asc') list.sort((a,b)=>(b.stock>0)-(a.stock>0)||a.price-b.price);
+  else if(sort==='price-desc') list.sort((a,b)=>(b.stock>0)-(a.stock>0)||b.price-a.price);
+    else if(sort==='rating') list.sort((a,b)=>(b.stock>0)-(a.stock>0)||(reviewData[b.id]?.average||0)-(reviewData[a.id]?.average||0));
+  else list.sort((a,b)=>(b.stock>0)-(a.stock>0));
 
   const setParam = (k,v)=>{const p2=new URLSearchParams(params); if(v) p2.set(k,v); else p2.delete(k); return `#/shop?${p2.toString()}`;};
 
@@ -952,6 +957,7 @@ function pageShop(params){
 function pageProduct(id){
   const p = findProduct(id);
   if(!p) return pageNotFound();
+  const inStock = p.stock > 0;
   const related = PRODUCTS.filter(r=>r.cat===p.cat && r.id!==p.id).slice(0,4);
   const discount = p.old ? Math.round((1-p.price/p.old)*100) : 0;
   const isWish = wishlist.includes(p.id);
@@ -971,7 +977,7 @@ function pageProduct(id){
         <h1 class="pd-title">${p.name}</h1>
         <div class="pd-rating">
           <span class="stars">${ICO.star.repeat ? '' : ''}${Array(5).fill(ICO.star).join('')}</span>
-          ${p.rating} · ${p.reviews} reviews
+          ${reviewSummary(p.id)}
         </div>
         <div class="pd-price-block">
           <span class="pd-price">${fmt(p.price)}</span>
@@ -981,15 +987,15 @@ function pageProduct(id){
         <ul class="pd-features">${p.features.map(f=>`<li>${ICO.check}${f}</li>`).join('')}</ul>
         <div class="pd-qty">
           <div class="qty-stepper">
-            <button data-action="pd-qty-dec" aria-label="Decrease quantity">−</button>
+            <button data-action="pd-qty-dec" aria-label="Decrease quantity" ${inStock?'':'disabled'}>−</button>
             <span id="pdQty">1</span>
-            <button data-action="pd-qty-inc" aria-label="Increase quantity">+</button>
+            <button data-action="pd-qty-inc" aria-label="Increase quantity" ${inStock?'':'disabled'}>+</button>
           </div>
-          <span class="pd-stock ${p.stock<10?'low':''}">${p.stock<10?`Only ${p.stock} left in stock`:'In stock'}</span>
+          <span class="pd-stock ${!inStock||p.stock<10?'low':''}">${inStock?p.stock===1?'Only 1 left in stock':`Only ${p.stock} left in stock`:'Sold out'}</span>
         </div>
         <div class="pd-actions">
-          <button class="btn btn-primary" style="flex:1" data-action="pd-add-cart" data-id="${p.id}">${ICO.cart} Add to Cart</button>
-          <button class="btn btn-outline" data-action="pd-buy-now" data-id="${p.id}">Buy Now</button>
+          <button class="btn btn-primary" style="flex:1" data-action="pd-add-cart" data-id="${p.id}" ${inStock?'':'disabled'}>${inStock?`${ICO.cart} Add to Cart`:'Sold out'}</button>
+          <button class="btn btn-outline" data-action="pd-buy-now" data-id="${p.id}" ${inStock?'':'disabled'}>Buy Now</button>
           <button class="icon-btn ${isWish?'active':''}" style="border:1.5px solid var(--border);${isWish?'color:var(--danger)':''}" data-fav="${p.id}" data-action="toggle-wish" data-id="${p.id}" aria-label="Wishlist">${isWish?ICO.heartfill:ICO.heart}</button>
         </div>
         <ul class="pd-trust">
@@ -1077,19 +1083,19 @@ function pageCheckout(){
           <div class="form-card">
             <h3><span>1</span> Delivery Details</h3>
             <div class="form-row">
-              <div class="field"><label for="fname">Full Name</label><input id="fname" name="name" required placeholder="e.g. Achieng Mwangi"></div>
-              <div class="field"><label for="fphone">Phone Number</label><input id="fphone" name="phone" required placeholder="07XX XXX XXX" pattern="[0-9+ ]{9,14}"></div>
+              <div class="field"><label for="fname">Full Name</label><input id="fname" name="name" autocomplete="name" required placeholder="e.g. Achieng Mwangi"></div>
+            <div class="field"><label for="fphone">Phone Number</label><input id="fphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="0712345678" value="${escapeHTML(readStored(KEY_PHONE,''))}" pattern="(?:[+]?254|0)?[17][0-9]{8}" title="Enter a valid Kenyan mobile number, such as 0712345678"><small style="display:block;color:var(--muted);margin-top:5px;">Saved on this device for your next checkout.</small></div>
             </div>
             <div class="form-row">
               <div class="field"><label for="fcounty">County</label>
-                <select id="fcounty" name="county" required>
+                <select id="fcounty" name="county" autocomplete="address-level1" required>
                   <option value="">Select county</option>
-                  <option>Nairobi</option><option>Kajiado</option><option>Kiambu</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Uasin Gishu</option><option>Other</option>
+                  <option>Baringo</option><option>Bomet</option><option>Bungoma</option><option>Busia</option><option>Elgeyo-Marakwet</option><option>Embu</option><option>Garissa</option><option>Homa Bay</option><option>Isiolo</option><option>Kajiado</option><option>Kakamega</option><option>Kericho</option><option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option><option>Kisii</option><option>Kisumu</option><option>Kitui</option><option>Kwale</option><option>Laikipia</option><option>Lamu</option><option>Machakos</option><option>Makueni</option><option>Mandera</option><option>Marsabit</option><option>Meru</option><option>Migori</option><option>Mombasa</option><option>Murang'a</option><option>Nairobi</option><option>Nakuru</option><option>Nandi</option><option>Narok</option><option>Nyamira</option><option>Nyandarua</option><option>Nyeri</option><option>Samburu</option><option>Siaya</option><option>Taita-Taveta</option><option>Tana River</option><option>Tharaka-Nithi</option><option>Trans Nzoia</option><option>Turkana</option><option>Uasin Gishu</option><option>Vihiga</option><option>Wajir</option><option>West Pokot</option>
                 </select>
               </div>
-              <div class="field"><label for="ftown">Town / Area</label><input id="ftown" name="town" required placeholder="e.g. Ongata Rongai"></div>
+              <div class="field"><label for="ftown">Town / Area</label><input id="ftown" name="town" autocomplete="address-level2" required placeholder="e.g. Ongata Rongai"></div>
             </div>
-            <div class="field"><label for="faddress">Delivery Address</label><textarea id="faddress" name="address" rows="2" required placeholder="Street, building, landmark..."></textarea></div>
+            <div class="field"><label for="faddress">Delivery Address</label><textarea id="faddress" name="address" autocomplete="street-address" rows="2" required placeholder="Street, building, landmark..."></textarea></div>
           </div>
 
           <div class="form-card">
@@ -1097,14 +1103,10 @@ function pageCheckout(){
             <div class="pay-options">
               <label class="pay-opt selected" data-pay="mpesa">
                 <input type="radio" name="payment" value="mpesa" checked>
-                <div><b>M-Pesa</b><span>Pay instantly via STK Push</span></div>
-              </label>
-              <label class="pay-opt" data-pay="cod">
-                <input type="radio" name="payment" value="cod">
-                <div><b>Cash on Delivery</b><span>Pay when your order arrives</span></div>
+                <div><b>M-Pesa</b><span>Pay after confirming with MALEE</span></div>
               </label>
             </div>
-            <div class="mpesa-note show" id="mpesaNote">You'll receive an M-Pesa STK push prompt on your phone to complete payment of <b>${fmt(total)}</b> after placing this order.</div>
+            <div class="mpesa-note show" id="mpesaNote">An M-Pesa prompt will be sent to the number above. Approve it to complete your order.</div>
           </div>
         </div>
 
@@ -1114,6 +1116,7 @@ function pageCheckout(){
           <div class="summary-row" style="border-top:1px solid var(--border);margin-top:10px;padding-top:12px;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
           <div class="summary-row"><span>Shipping</span><span>${shipping===0?'Free':fmt(shipping)}</span></div>
           <div class="summary-row total"><span>Total</span><span>${fmt(total)}</span></div>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:8px;">Your order is confirmed after M-Pesa payment succeeds.</p>
           <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">Place Order ${ICO.arrow}</button>
           <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">By placing this order you agree to MALEE's Terms &amp; Return Policy.</p>
         </div>
@@ -1140,30 +1143,11 @@ function pageTrack(){
   </div>`;
 }
 
-function orderTimeline(order){
-  const steps = ['Order Placed','Processing','Shipped','Out for Delivery','Delivered'];
-  const elapsedMin = (Date.now() - order.time) / 60000;
-  // simulate progress: each step unlocks a bit more time after placing (demo pacing)
-  let currentIdx = 0;
-  if(elapsedMin > 0.15) currentIdx = 1;
-  if(elapsedMin > 0.4) currentIdx = 2;
-  if(elapsedMin > 0.7) currentIdx = 3;
-  if(elapsedMin > 1.2) currentIdx = 4;
-  const dates = ['Just now','Within 24 hrs','1–2 days','2–3 days','3–4 days'];
-  return `
-  <div class="order-card">
-    <div class="order-card-row"><span>Order ID</span><b>${order.id}</b></div>
-    <div class="order-card-row"><span>Placed on</span><span>${new Date(order.time).toLocaleString('en-KE',{dateStyle:'medium',timeStyle:'short'})}</span></div>
-    <div class="order-card-row"><span>Payment</span><span>${order.payment==='mpesa'?'M-Pesa':'Cash on Delivery'}</span></div>
-    <div class="order-card-row"><span>Total</span><b>${fmt(order.total)}</b></div>
-    <div class="order-card-row"><span>Status</span><span class="status-pill">${steps[currentIdx]}</span></div>
-  </div>
-  <div class="timeline">
-    ${steps.map((s,i)=>`
-      <div class="timeline-item ${i<currentIdx?'done':''} ${i===currentIdx?'current':''}">
-        <b>${s}</b><span>${i<=currentIdx?dates[i]:'Pending'}</span>
-      </div>`).join('')}
-  </div>`;
+function orderTimeline(order, live){
+  const status=live?.status||'pending';
+  const label=status==='paid'?'Payment received':status==='failed'?'Payment failed':'Awaiting M-Pesa confirmation';
+  return `<div class="order-card"><div class="order-card-row"><span>Order ID</span><b>${escapeHTML(order.id)}</b></div><div class="order-card-row"><span>Placed on</span><span>${new Date(order.time).toLocaleString('en-KE',{dateStyle:'medium',timeStyle:'short'})}</span></div><div class="order-card-row"><span>Total</span><b>${fmt(live?.amount||order.total)}</b></div><div class="order-card-row"><span>Status</span><span class="status-pill">${label}</span></div>${status==='failed'&&live.failure_reason?`<p style="margin-top:8px;color:var(--danger);font-size:12px;">${escapeHTML(live.failure_reason)}</p>`:''}</div>
+  ${status==='paid'?`<div class="form-card"><h3>Review your purchase</h3><p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Verified buyers can leave one review per order.</p><form id="reviewForm" data-oid="${escapeHTML(order.id)}" data-token="${escapeHTML(order.accessToken)}"><div class="field"><label for="reviewName">Display name</label><input id="reviewName" name="displayName" required maxlength="60" value="${escapeHTML(order.name||'')}"></div><div class="field mt-8"><label for="reviewRating">Rating</label><select id="reviewRating" name="rating" required><option value="">Select a rating</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Poor</option><option value="1">1 — Very poor</option></select></div><div class="field mt-8"><label for="reviewText">Your review</label><textarea id="reviewText" name="review" rows="4" minlength="5" maxlength="1200" required></textarea></div><button class="btn btn-primary mt-8" type="submit">Submit verified review</button></form></div>`:''}`;
 }
 
 function pageContact(){
@@ -1179,11 +1163,11 @@ function pageContact(){
         </div>
         <div class="contact-info-card">
           <div class="contact-ico">${ICO.phone}</div>
-          <div><b>Call / WhatsApp</b><span>+254 700 000 000</span></div>
+          <div><b>Call / WhatsApp</b><a href="tel:+254708063827">+254 708 063 827</a><a href="https://wa.me/254708063827" target="_blank" rel="noopener noreferrer">Chat with MALEE on WhatsApp</a></div>
         </div>
         <div class="contact-info-card">
           <div class="contact-ico">${ICO.mail}</div>
-          <div><b>Email</b><span>hello@malee.co.ke</span></div>
+          <div><b>Email</b><a href="mailto:hello@malee.co.ke">hello@malee.co.ke</a></div>
         </div>
         <div class="contact-info-card">
           <div class="contact-ico">${ICO.clock}</div>
@@ -1258,22 +1242,7 @@ function render(){
     ${bottomNavHTML(activeTop)}
     <div class="modal-overlay" id="modalOverlay"><div class="modal-box" id="modalBox"></div></div>
   `;
-  attachTrackAutoIfNeeded(params, path);
-}
-function attachTrackAutoIfNeeded(params, path){
-  if(path==='/track' && orders.length){
-    // auto refresh timeline every few seconds while on track page for demo effect
-    if(window._trackInterval) clearInterval(window._trackInterval);
-    window._trackInterval = setInterval(()=>{
-      const resEl = document.getElementById('trackResult');
-      if(resEl && resEl.dataset.oid){
-        const o = orders.find(x=>x.id===resEl.dataset.oid);
-        if(o) resEl.innerHTML = orderTimeline(o);
-      }
-    }, 4000);
-  } else if(window._trackInterval){
-    clearInterval(window._trackInterval);
-  }
+  document.getElementById('main')?.setAttribute('tabindex','-1');
 }
 function renderHeaderBits(){
   // lightweight update of cart badges without full re-render
@@ -1297,39 +1266,24 @@ function showModal(html){
 }
 function hideModal(){document.getElementById('modalOverlay').classList.remove('open');}
 
-function placeOrder(form){
+async function placeOrder(form){
   const data = Object.fromEntries(new FormData(form).entries());
-  const payment = data.payment || 'mpesa';
-  const items = cart.map(i=>({...i, p: findProduct(i.id)}));
-  const subtotal = cartTotal();
-  const shipping = subtotal >= 3000 ? 0 : 200;
-  const total = subtotal + shipping;
-  const orderId = 'MAL-' + Math.floor(10000 + Math.random()*89999);
-
-  const finalize = ()=>{
-    const order = {id:orderId, time:Date.now(), total, payment, name:data.name, phone:data.phone,
-      items: items.map(i=>({id:i.id, name:i.p.name, qty:i.qty, price:i.p.price}))};
-    orders.push(order); saveOrders();
-    cart = []; saveCart();
-    showModal(`
-      <div class="success-tick">${ICO.check}</div>
-      <h3>Order placed!</h3>
-      <p>Your order <b>${orderId}</b> has been received. ${payment==='mpesa'?'Payment confirmed via M-Pesa.':'Pay in cash when it arrives.'}</p>
-      <button class="btn btn-primary btn-block mt-8" data-action="goto-track" data-oid="${orderId}">Track My Order</button>
-      <button class="btn btn-outline btn-block mt-8" data-action="close-modal-home">Continue Shopping</button>
-    `);
-  };
-
-  if(payment==='mpesa'){
-    showModal(`
-      <div class="spinner"></div>
-      <h3>STK Push Sent</h3>
-      <p>Check your phone <b>${data.phone||''}</b> and enter your M-Pesa PIN to pay <b>${fmt(total)}</b>.</p>
-    `);
-    setTimeout(finalize, 2600);
-  } else {
-    finalize();
-  }
+  const phoneField=form.elements.phone;
+  try{localStorage.setItem(KEY_PHONE,phoneField.value.trim());}catch{}
+  const submitButton=form.querySelector('[type="submit"]');
+  if(submitButton){submitButton.disabled=true;submitButton.textContent='Sending M-Pesa prompt…';}
+  try{
+    const response=await fetch(`${API_BASE}/api/orders`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,phone:data.phone,county:data.county,town:data.town,address:data.address,quantity:cartCount()})});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'Could not start M-Pesa payment.');
+    const item=cart[0], product=findProduct(item.id);
+    const order={id:result.orderId,accessToken:result.accessToken,time:Date.now(),total:result.amount,payment:'mpesa',name:data.name,phone:data.phone,status:'pending',items:[{id:item.id,name:product.name,qty:item.qty,price:product.price}]};
+    orders.push(order);
+    if(!saveOrders()){orders.pop();throw new Error('Enable browser storage to save your order details.');}
+    cart=[];saveCart();
+      showModal(`<div class="spinner"></div><h3>Payment request sent</h3><p>${escapeHTML(result.customerMessage)}${result.sandbox?'<br><b>Sandbox test charge</b>':''}<br>Amount: <b>${fmt(result.amount)}</b><br>Order: <b>${escapeHTML(result.orderId)}</b></p><button class="btn btn-primary btn-block mt-8" data-action="goto-track" data-oid="${escapeHTML(result.orderId)}">Check order status</button><button class="btn btn-outline btn-block mt-8" data-action="close-modal-home">Continue shopping</button>`);
+  }catch(error){showModal(`<h3>Checkout could not start</h3><p>${escapeHTML(error.message)}</p><button class="btn btn-outline btn-block mt-8" data-action="close-modal-home">Close</button>`);}
+  finally{if(submitButton){submitButton.disabled=false;submitButton.innerHTML=`Place Order ${ICO.arrow}`;}}
 }
 
 /* =========================================================
@@ -1352,7 +1306,7 @@ document.addEventListener('click', (e)=>{
   else if(action==='cart-remove'){ removeFromCart(id); toast('Item removed','trash'); }
   else if(action==='cart-qty-inc'){ const it=cart.find(i=>i.id===Number(id)); setQty(id, (it?it.qty:1)+1); }
   else if(action==='cart-qty-dec'){ const it=cart.find(i=>i.id===Number(id)); if(it && it.qty<=1){ removeFromCart(id); } else { setQty(id, (it?it.qty:2)-1); } }
-  else if(action==='pd-qty-inc'){ const el=document.getElementById('pdQty'); el.textContent = Number(el.textContent)+1; }
+  else if(action==='pd-qty-inc'){ const el=document.getElementById('pdQty'); const p=findProduct(id); el.textContent = Math.min(p?p.stock:1,Number(el.textContent)+1); }
   else if(action==='pd-qty-dec'){ const el=document.getElementById('pdQty'); el.textContent = Math.max(1, Number(el.textContent)-1); }
   else if(action==='pd-add-cart'){ const qty = Number(document.getElementById('pdQty').textContent); addToCart(id, qty); }
   else if(action==='pd-buy-now'){ const qty = Number(document.getElementById('pdQty').textContent); addToCart(id, qty); location.hash = '#/checkout'; }
@@ -1429,6 +1383,16 @@ document.addEventListener('submit', (e)=>{
     const val = document.getElementById('trackInput').value.trim().toUpperCase();
     showTrackResult(val);
   }
+  else if(e.target.id==='reviewForm'){
+    e.preventDefault();
+    if(!e.target.checkValidity()){e.target.reportValidity();return;}
+    const form=e.target, button=form.querySelector('[type="submit"]');
+    if(button){button.disabled=true;button.textContent='Submitting…';}
+    const data=Object.fromEntries(new FormData(form).entries());
+    fetch(`${API_BASE}/api/reviews`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:form.dataset.oid,accessToken:form.dataset.token,productId:7,displayName:data.displayName,rating:Number(data.rating),review:data.review})})
+      .then(async response=>{const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not submit review.');form.outerHTML=`<p role="status">${escapeHTML(result.message||'Your verified review is awaiting publication.')}</p>`;})
+      .catch(error=>{const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=error.message;form.prepend(message);if(button){button.disabled=false;button.textContent='Submit verified review';}});
+  }
 });
 function showTrackResult(oid){
   const resEl = document.getElementById('trackResult');
@@ -1436,7 +1400,11 @@ function showTrackResult(oid){
   const order = orders.find(o=>o.id.toUpperCase()===String(oid).toUpperCase());
   if(order){
     resEl.dataset.oid = order.id;
-    resEl.innerHTML = orderTimeline(order);
+    resEl.innerHTML = '<p>Checking payment status…</p>';
+    if(!order.accessToken){resEl.innerHTML=orderTimeline(order);return;}
+    fetch(`${API_BASE}/api/orders/${encodeURIComponent(order.id)}?token=${encodeURIComponent(order.accessToken)}`)
+      .then(async response=>{const live=await response.json();if(!response.ok)throw new Error(live.error||'Unable to check this order.');resEl.innerHTML=orderTimeline(order,live);})
+      .catch(error=>{resEl.innerHTML=`<div class="empty-state"><p>${escapeHTML(error.message)}</p><button class="btn btn-outline btn-sm" data-action="track-pick" data-oid="${escapeHTML(order.id)}">Try again</button></div>`;});
   } else {
     resEl.removeAttribute('data-oid');
     resEl.innerHTML = `<div class="empty-state">${ICO.info}<p><b>Order not found</b></p><p>Double check the Order ID, or it may have been placed on a different device/browser.</p></div>`;
@@ -1451,6 +1419,7 @@ if('serviceWorker' in navigator){
 }
 
 render();
+loadReviewData();
 </script>
 </body>
 </html>
