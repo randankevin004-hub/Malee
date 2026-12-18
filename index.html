@@ -376,8 +376,37 @@ input,select,textarea{font:inherit;color:inherit;}
 @media(max-width:640px){.toast-wrap{right:12px;left:12px;top:auto;bottom:calc(var(--bottomnav-h) + 14px);}}
 @media(max-width:640px){.btn{min-height:44px;padding:11px 18px}.icon-btn,.prod-fav{min-width:44px;min-height:44px}.prod-fav{width:44px;height:44px}.prod-grid{gap:10px}.prod-body{padding:10px 10px 12px}.prod-name{font-size:13px;min-height:34px}.prod-add{min-height:42px;padding:9px 8px;font-size:12px}.hero-grid{padding:22px 0}.hero-copy h1{font-size:30px}.hero-art{min-height:170px}.section{padding:32px 0}.form-card,.summary-card{padding:16px}.summary-card{position:static}.cart-item{grid-template-columns:60px minmax(0,1fr) auto;gap:9px}.cart-item img{width:60px;height:60px}.cart-item-right{gap:6px}.track-search{flex-direction:column}.track-search .btn{width:100%}}
 @media(hover:none){.prod-card:hover,.cat-card:hover,.btn-primary:hover{transform:none;box-shadow:none}}
-.summary-card .btn-block{width:auto;min-width:0;min-height:44px;margin-left:auto;padding:8px 14px;font-size:13px;}
+.cart-checkout-cta{display:flex;width:max-content;max-width:100%;min-height:44px;align-items:center;justify-content:center;margin:14px 0 0 auto;padding:9px 15px;font-size:13px;line-height:1.2;}
 .toast{background:var(--ink);color:#fff;padding:13px 18px;border-radius:11px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);animation:toastin .25s ease;min-width:240px;}
+.admin-login{max-width:460px;margin:0 auto;}
+.admin-login h2,.admin-heading h2,.admin-form-head h2{font-size:20px;margin-bottom:8px;}
+.admin-login>p{font-size:13px;color:var(--muted);margin-bottom:16px;}
+.admin-heading,.admin-form-head,.admin-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.admin-heading{margin-bottom:20px;}
+.admin-heading .eyebrow{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--teal);}
+.admin-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.8fr);gap:22px;align-items:start;}
+.admin-catalog,.admin-editor{min-width:0;}
+.admin-list-head{margin-bottom:12px;}
+.admin-list-head h3{font-size:16px;}
+.admin-list-head>span{font-size:12px;color:var(--muted);}
+.admin-product-list,.admin-reviews{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:18px;}
+.admin-product{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.admin-product:last-child{border-bottom:0;}
+.admin-product img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:var(--bg-soft);}
+.admin-product-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;}
+.admin-product-info b{font-size:13px;overflow-wrap:anywhere;}
+.admin-product-info span,.admin-reviews p{font-size:12px;color:var(--muted);}
+.admin-form-head{margin-bottom:14px;}
+.admin-form-head h2{margin:0;}
+.admin-active{display:flex;align-items:center;gap:8px;font-size:13px;margin:12px 0;}
+.admin-active input{width:18px;height:18px;accent-color:var(--teal);}
+.admin-form-message{font-size:12px;color:var(--muted);margin-top:8px;}
+.admin-review{padding:12px 0;border-bottom:1px solid var(--border);}
+.admin-review:last-child{border-bottom:0;}
+.admin-review>div:first-child{font-size:13px;}
+.admin-review p{margin:6px 0 10px;line-height:1.5;}
+.admin-review-actions{display:flex;gap:8px;}
+@media(max-width:760px){.admin-layout{grid-template-columns:1fr;}.admin-editor{order:-1;}}
 .toast svg{width:18px;height:18px;color:var(--teal-light);flex-shrink:0;}
 @keyframes toastin{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
 
@@ -528,7 +557,7 @@ const CAT_IMAGES = {
   'gadgets': 'products/phone cooler.png',
 };
 
-const PRODUCTS = [
+let PRODUCTS = [
   {id:1,slug:'rgb-led-strip-5m',name:'RGB LED Strip Light 5M',cat:'led-lights',price:999,old:1299,stock:0,img:'products/LED strip light.png',desc:'Transform any room with vibrant, app-controlled RGB lighting. 5 metres of flexible strip with adhesive backing — perfect for bedrooms, gaming setups and shelves.',features:['16 million colours + music sync mode','Remote & app control (Bluetooth)','Easy self-adhesive install, cuttable strip','12V safe, low power draw']},
   {id:2,slug:'wireless-earbuds-pro',name:'Wireless Earbuds Pro',cat:'earphones',price:1499,old:1899,stock:0,img:'products/earpods.png',desc:'True wireless earbuds with punchy bass, touch controls and a compact charging case that gives you all-day playtime.',features:['Up to 24hrs playtime with case','Touch controls, voice assistant ready','IPX4 sweat & splash resistant','Bluetooth 5.3, low-latency mode']},
   {id:3,slug:'selfie-stick-tripod',name:'Selfie Stick Tripod',cat:'selfie-sticks',price:699,old:999,stock:0,img:'products/selfie sticks.png',desc:'2-in-1 extendable selfie stick and tripod with Bluetooth remote — great for vlogging, TikToks and group shots.',features:['Extends up to 1.1m','Detachable Bluetooth shutter remote','Sturdy fold-out tripod legs','Fits phones 55–90mm wide']},
@@ -579,6 +608,8 @@ const ICO = {
 const API_BASE='https://malee-api-production.ryleekigarde.workers.dev';
 const KEY_CART='malee_cart', KEY_WISH='malee_wishlist', KEY_ORDERS='malee_orders', KEY_PHONE='malee_checkout_phone';
 let reviewData={};
+let adminToken='';
+let adminData={products:[],reviews:[]};
 function readStored(key, fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback;}catch{return fallback;}}
 let cart = (Array.isArray(readStored(KEY_CART, []))?readStored(KEY_CART, []):[]).filter(i=>i&&Number.isInteger(i.id)&&Number.isInteger(i.qty)&&i.qty>0&&findProduct(i.id)?.stock>0).map(i=>({...i,qty:Math.min(i.qty,findProduct(i.id).stock)}));
 let wishlist = (Array.isArray(readStored(KEY_WISH, []))?readStored(KEY_WISH, []):[]).filter(id=>findProduct(id));
@@ -592,10 +623,12 @@ function cartCount(){return cart.reduce((s,i)=>s+i.qty,0);}
 function cartTotal(){return cart.reduce((s,i)=>{const p=PRODUCTS.find(p=>p.id===i.id);return s+(p?p.price*i.qty:0);},0);}
 function fmt(n){return 'KSh ' + n.toLocaleString('en-KE');}
 function findProduct(id){return PRODUCTS.find(p=>p.id===Number(id));}
-function catName(id){const c=CATS.find(c=>c.id===id);return c?c.name:id;}
+function catName(id){const c=CATS.find(c=>c.id===id);return escapeHTML(c?c.name:id);}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function reviewSummary(id){const data=reviewData[id];return data?.count?`${ICO.star} ${data.average} <span>(${data.count})</span>`:'<span class="no-reviews">No reviews yet</span>';}
-async function loadReviewData(){try{const response=await fetch(`${API_BASE}/api/reviews?productId=7`);if(!response.ok)return;reviewData[7]=await response.json();render();}catch{/* Reviews remain unavailable until the API can be reached. */}}
+function refreshCatalogView(){const path=parseHash().path;if(path==='/'||path==='/shop'||path==='/deals'||path==='/cart'||path.startsWith('/product/'))render();}
+async function loadCatalog(){try{const response=await fetch(`${API_BASE}/api/products`);if(!response.ok)return;const products=await response.json();if(!Array.isArray(products))return;PRODUCTS=products;wishlist=wishlist.filter(id=>findProduct(id));cart=cart.filter(item=>findProduct(item.id)?.stock>0).map(item=>({...item,qty:Math.min(item.qty,findProduct(item.id).stock)}));saveWish();saveCart();refreshCatalogView();}catch{/* Use the bundled catalog if the Worker is temporarily unavailable. */}}
+async function loadReviewData(){try{const results=await Promise.all(PRODUCTS.map(async product=>{const response=await fetch(`${API_BASE}/api/reviews?productId=${product.id}`);return response.ok?[product.id,await response.json()]:null;}));results.filter(Boolean).forEach(([id,data])=>reviewData[id]=data);refreshCatalogView();}catch{/* Reviews remain unavailable until the API can be reached. */}}
 
 function addToCart(id, qty=1){
   id=Number(id);
@@ -764,7 +797,7 @@ function footerHTML(){
       </div>
       <div class="footer-bottom">
         <span>© ${new Date().getFullYear()} MALEE. All rights reserved.</span>
-          <div class="pay-icons"><span>M-Pesa STK Push</span></div>
+          <div class="pay-icons"><span>M-Pesa STK Push</span><a href="#/admin">Store admin</a></div>
       </div>
     </div>
   </footer>`;
@@ -781,13 +814,14 @@ function reviewSection(productId){
 function pageHome(){
   const featured = PRODUCTS.filter(p=>p.stock>0);
   const deals = PRODUCTS.filter(p=>p.stock>0 && p.old);
+  const heroProduct = PRODUCTS.find(product=>product.id===7&&product.stock>0) || featured[0] || findProduct(7) || PRODUCTS[0];
   return `
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <h1>Crystal Desk Lamp.<span class="accent">Light up your space.</span></h1>
-        <p>A touch of elegance for your desk or bedside. The Crystal Desk Lamp is available now for KSh 1,299.</p>
-        <a href="#/product/7" class="btn btn-primary">Shop the Crystal Desk Lamp ${ICO.arrow}</a>
+        <h1>${escapeHTML(heroProduct.name)}.<span class="accent">Find your next favorite.</span></h1>
+        <p>${escapeHTML(heroProduct.desc||'Available now from MALEE.')} Current price: ${fmt(heroProduct.price)}.</p>
+        <a href="#/product/${heroProduct.id}" class="btn btn-primary">Shop ${escapeHTML(heroProduct.name)} ${ICO.arrow}</a>
         <ul class="hero-trust">
           <li>${ICO.truck}<div><b>Fast Delivery</b>Across Kenya</div></li>
           <li>${ICO.lock}<div><b>Secure Payments</b>Pay with M-Pesa</div></li>
@@ -796,7 +830,7 @@ function pageHome(){
       </div>
       <div class="hero-art">
         <div class="dots"></div>
-        <img src="products/crystal desk lamp.png" alt="Crystal Desk Lamp, available now from MALEE" fetchpriority="high" decoding="async">
+        <img src="${escapeHTML(heroProduct.img)}" alt="${escapeHTML(heroProduct.name)}, available from MALEE" fetchpriority="high" decoding="async">
       </div>
     </div>
   </section>
@@ -817,9 +851,9 @@ function pageHome(){
       <div class="mini-grid">
         ${featured.map(p=>`
           <article class="mini-card">
-            <a class="mini-thumb" href="#/product/${p.id}" aria-label="${p.name}"><img src="${p.img}" alt="${p.name}" loading="lazy"></a>
+            <a class="mini-thumb" href="#/product/${p.id}" aria-label="${escapeHTML(p.name)}"><img src="${escapeHTML(p.img)}" alt="${escapeHTML(p.name)}" loading="lazy"></a>
             <button class="mini-fav" data-action="toggle-wish" data-id="${p.id}" aria-label="Add to wishlist">${wishlist.includes(p.id)?ICO.heartfill:ICO.heart}</button>
-            <a class="mini-name" href="#/product/${p.id}">${p.name}</a>
+            <a class="mini-name" href="#/product/${p.id}">${escapeHTML(p.name)}</a>
             <span class="mini-price">${fmt(p.price)}</span>${p.old?`<span class="mini-old">${fmt(p.old)}</span>`:''}
           </article>`).join('')}
       </div>
@@ -829,10 +863,10 @@ function pageHome(){
   <section class="section container">
     <div class="promo-strip">
       <div>
-        <h3>Meet your new desk lamp</h3>
-        <p>The Crystal Desk Lamp is in stock and ready to order.</p>
+        <h3>${heroProduct.stock>0?'Available now':'Explore MALEE products'}</h3>
+        <p>${escapeHTML(heroProduct.name)} · ${heroProduct.stock>0?`${heroProduct.stock} in stock`:'Currently sold out'} · ${fmt(heroProduct.price)}.</p>
       </div>
-      <a href="#/product/7" class="btn btn-primary">Shop the Lamp ${ICO.arrow}</a>
+      <a href="#/product/${heroProduct.id}" class="btn btn-primary">View product ${ICO.arrow}</a>
     </div>
   </section>
 
@@ -848,12 +882,9 @@ function pageHome(){
 
   <section class="section container">
     <div class="newsletter">
-      <h3>Get deals before everyone else</h3>
-      <p>Join our list for exclusive drops, restocks and TikTok-only discount codes.</p>
-      <form data-role="newsletter-form">
-        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
-        <button type="submit" class="btn btn-primary">Subscribe</button>
-      </form>
+      <h3>Follow MALEE on TikTok</h3>
+      <p>See new products and restock updates from MALEE.</p>
+      <a class="btn btn-primary" href="https://www.tiktok.com/@malee_0244" target="_blank" rel="noopener noreferrer">Follow @malee_0244 ${ICO.arrow}</a>
     </div>
   </section>
   `;
@@ -863,27 +894,29 @@ function productCard(p){
   const discount = p.old ? Math.round((1-p.price/p.old)*100) : 0;
   const inStock = p.stock > 0;
   const isWish = wishlist.includes(p.id);
+  const name=escapeHTML(p.name), image=escapeHTML(p.img), category=catName(p.cat);
   return `
   <div class="prod-card">
-    <a href="#/product/${p.id}" class="prod-thumb" aria-label="${p.name}">
+    <a href="#/product/${p.id}" class="prod-thumb" aria-label="${name}">
       ${!inStock?'<span class="prod-tag out">Sold out</span>':discount>0?`<span class="prod-tag">-${discount}%</span>`:''}
-      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <img src="${image}" alt="${name}" loading="lazy">
     </a>
-    <button class="prod-fav ${isWish?'active':''}" data-fav="${p.id}" data-action="toggle-wish" data-id="${p.id}" aria-label="Add to wishlist">${isWish?ICO.heartfill:ICO.heart}</button>
+    <button class="prod-fav ${isWish?'active':''}" data-fav="${p.id}" data-action="toggle-wish" data-id="${p.id}" aria-label="Add ${name} to wishlist">${isWish?ICO.heartfill:ICO.heart}</button>
     <div class="prod-body">
-      <span class="prod-cat">${catName(p.cat)}</span>
-      <a href="#/product/${p.id}" class="prod-name">${p.name}</a>
+      <span class="prod-cat">${category}</span>
+      <a href="#/product/${p.id}" class="prod-name">${name}</a>
       <div class="prod-rating">${reviewSummary(p.id)}</div>
       <div class="prod-price-row">
         <span class="prod-price">${fmt(p.price)}</span>
         ${p.old?`<span class="prod-oldprice">${fmt(p.old)}</span>`:''}
       </div>
-      <button class="prod-add" data-action="add-cart" data-id="${p.id}" ${inStock?'':`disabled aria-label="${p.name} is sold out"`}>${inStock?`${ICO.cart} Add to cart`:'Sold out'}</button>
+      <button class="prod-add" data-action="add-cart" data-id="${p.id}" ${inStock?'':`disabled aria-label="${name} is sold out"`}>${inStock?`${ICO.cart} Add to cart`:'Sold out'}</button>
     </div>
   </div>`;
 }
 
 function pageShop(params){
+  const shopCategories=[...CATS,...[...new Set(PRODUCTS.map(product=>product.cat).filter(id=>!CATS.some(category=>category.id===id)))].map(id=>({id,name:id.replace(/-/g,' ').replace(/\b\w/g,char=>char.toUpperCase())}))];
   const cat = params.get('cat') || '';
   const q = (params.get('q')||'').toLowerCase();
   const sort = params.get('sort') || 'featured';
@@ -897,7 +930,7 @@ function pageShop(params){
   if(dealsOnly) list = list.filter(p=>p.old);
   if(sort==='price-asc') list.sort((a,b)=>(b.stock>0)-(a.stock>0)||a.price-b.price);
   else if(sort==='price-desc') list.sort((a,b)=>(b.stock>0)-(a.stock>0)||b.price-a.price);
-    else if(sort==='rating') list.sort((a,b)=>(b.stock>0)-(a.stock>0)||(reviewData[b.id]?.average||0)-(reviewData[a.id]?.average||0));
+  else if(sort==='rating') list.sort((a,b)=>(b.stock>0)-(a.stock>0)||(reviewData[b.id]?.average||0)-(reviewData[a.id]?.average||0));
   else list.sort((a,b)=>(b.stock>0)-(a.stock>0));
 
   const setParam = (k,v)=>{const p2=new URLSearchParams(params); if(v) p2.set(k,v); else p2.delete(k); return `#/shop?${p2.toString()}`;};
@@ -919,7 +952,7 @@ function pageShop(params){
         <div class="filter-group">
           <h4>Category</h4>
           <label class="filter-opt ${!cat?'active':''}"><input type="radio" name="fcat" ${!cat?'checked':''} data-action="filter-cat" value=""> All Categories</label>
-          ${CATS.map(c=>`<label class="filter-opt ${cat===c.id?'active':''}"><input type="radio" name="fcat" ${cat===c.id?'checked':''} data-action="filter-cat" value="${c.id}"> ${c.name}</label>`).join('')}
+          ${shopCategories.map(c=>`<label class="filter-opt ${cat===c.id?'active':''}"><input type="radio" name="fcat" ${cat===c.id?'checked':''} data-action="filter-cat" value="${c.id}"> ${escapeHTML(c.name)}</label>`).join('')}
         </div>
         <div class="filter-group">
           <h4>Max Price (KSh)</h4>
@@ -970,21 +1003,20 @@ function pageProduct(id){
   <div class="section container">
     <div class="pd-layout">
       <div class="pd-gallery">
-        <div class="pd-main-img"><img src="${p.img}" alt="${p.name}"></div>
+        <div class="pd-main-img"><img src="${escapeHTML(p.img)}" alt="${escapeHTML(p.name)}"></div>
       </div>
       <div>
         <span class="pd-cat">${catName(p.cat)}</span>
-        <h1 class="pd-title">${p.name}</h1>
+        <h1 class="pd-title">${escapeHTML(p.name)}</h1>
         <div class="pd-rating">
-          <span class="stars">${ICO.star.repeat ? '' : ''}${Array(5).fill(ICO.star).join('')}</span>
           ${reviewSummary(p.id)}
         </div>
         <div class="pd-price-block">
           <span class="pd-price">${fmt(p.price)}</span>
           ${p.old?`<span class="pd-oldprice">${fmt(p.old)}</span><span class="pd-save">Save ${discount}%</span>`:''}
         </div>
-        <p class="pd-desc">${p.desc}</p>
-        <ul class="pd-features">${p.features.map(f=>`<li>${ICO.check}${f}</li>`).join('')}</ul>
+        <p class="pd-desc">${escapeHTML(p.desc)}</p>
+        <ul class="pd-features">${p.features.map(f=>`<li>${ICO.check}${escapeHTML(f)}</li>`).join('')}</ul>
         <div class="pd-qty">
           <div class="qty-stepper">
             <button data-action="pd-qty-dec" aria-label="Decrease quantity" ${inStock?'':'disabled'}>−</button>
@@ -1036,9 +1068,9 @@ function pageCart(){
       <div>
         ${items.map(i=>`
           <div class="cart-item">
-            <img src="${i.p.img}" alt="${i.p.name}">
+            <img src="${escapeHTML(i.p.img)}" alt="${escapeHTML(i.p.name)}">
             <div>
-              <a href="#/product/${i.p.id}" class="cart-item-name">${i.p.name}</a>
+              <a href="#/product/${i.p.id}" class="cart-item-name">${escapeHTML(i.p.name)}</a>
               <div class="cart-item-cat">${catName(i.p.cat)}</div>
               <div class="cart-item-price">${fmt(i.p.price)}</div>
             </div>
@@ -1059,7 +1091,7 @@ function pageCart(){
         <div class="summary-row"><span>Shipping</span><span>${shipping===0?'Free':fmt(shipping)}</span></div>
         ${shipping>0?`<div style="font-size:11.5px;color:var(--teal-dark);background:var(--teal-lighter);padding:8px 10px;border-radius:8px;margin:4px 0;">Add ${fmt(3000-subtotal)} more for free shipping</div>`:''}
         <div class="summary-row total"><span>Total</span><span>${fmt(total)}</span></div>
-        <a href="#/checkout" class="btn btn-primary btn-block" style="margin-top:14px;">Proceed to Checkout ${ICO.arrow}</a>
+        <a href="#/checkout" class="btn btn-primary cart-checkout-cta">Proceed to Checkout ${ICO.arrow}</a>
       </div>
     </div>
   </div>`;
@@ -1103,7 +1135,7 @@ function pageCheckout(){
             <div class="pay-options">
               <label class="pay-opt selected" data-pay="mpesa">
                 <input type="radio" name="payment" value="mpesa" checked>
-                <div><b>M-Pesa</b><span>Pay after confirming with MALEE</span></div>
+                <div><b>M-Pesa STK Push</b><span>Approve the payment prompt on your phone</span></div>
               </label>
             </div>
             <div class="mpesa-note show" id="mpesaNote">An M-Pesa prompt will be sent to the number above. Approve it to complete your order.</div>
@@ -1112,7 +1144,7 @@ function pageCheckout(){
 
         <div class="summary-card">
           <h3 style="font-size:15.5px;font-weight:800;margin-bottom:12px;">Order Summary</h3>
-          ${items.map(i=>`<div class="order-line"><img src="${i.p.img}" alt=""><span class="n">${i.p.name} × ${i.qty}</span><span class="p">${fmt(i.p.price*i.qty)}</span></div>`).join('')}
+          ${items.map(i=>`<div class="order-line"><img src="${escapeHTML(i.p.img)}" alt=""><span class="n">${escapeHTML(i.p.name)} × ${i.qty}</span><span class="p">${fmt(i.p.price*i.qty)}</span></div>`).join('')}
           <div class="summary-row" style="border-top:1px solid var(--border);margin-top:10px;padding-top:12px;"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
           <div class="summary-row"><span>Shipping</span><span>${shipping===0?'Free':fmt(shipping)}</span></div>
           <div class="summary-row total"><span>Total</span><span>${fmt(total)}</span></div>
@@ -1146,8 +1178,10 @@ function pageTrack(){
 function orderTimeline(order, live){
   const status=live?.status||'pending';
   const label=status==='paid'?'Payment received':status==='failed'?'Payment failed':'Awaiting M-Pesa confirmation';
+  const purchased=live?.items?.length?live.items:(order.items||[]);
+  const reviewProduct=purchased.length===1?`<input type="hidden" name="productId" value="${Number(purchased[0].id)}"><p class="review-product-name">Reviewing: <b>${escapeHTML(purchased[0].name)}</b></p>`:`<div class="field"><label for="reviewProduct">Product</label><select id="reviewProduct" name="productId" required>${purchased.map(item=>`<option value="${Number(item.id)}">${escapeHTML(item.name)}</option>`).join('')}</select></div>`;
   return `<div class="order-card"><div class="order-card-row"><span>Order ID</span><b>${escapeHTML(order.id)}</b></div><div class="order-card-row"><span>Placed on</span><span>${new Date(order.time).toLocaleString('en-KE',{dateStyle:'medium',timeStyle:'short'})}</span></div><div class="order-card-row"><span>Total</span><b>${fmt(live?.amount||order.total)}</b></div><div class="order-card-row"><span>Status</span><span class="status-pill">${label}</span></div>${status==='failed'&&live.failure_reason?`<p style="margin-top:8px;color:var(--danger);font-size:12px;">${escapeHTML(live.failure_reason)}</p>`:''}</div>
-  ${status==='paid'?`<div class="form-card"><h3>Review your purchase</h3><p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Verified buyers can leave one review per order.</p><form id="reviewForm" data-oid="${escapeHTML(order.id)}" data-token="${escapeHTML(order.accessToken)}"><div class="field"><label for="reviewName">Display name</label><input id="reviewName" name="displayName" required maxlength="60" value="${escapeHTML(order.name||'')}"></div><div class="field mt-8"><label for="reviewRating">Rating</label><select id="reviewRating" name="rating" required><option value="">Select a rating</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Poor</option><option value="1">1 — Very poor</option></select></div><div class="field mt-8"><label for="reviewText">Your review</label><textarea id="reviewText" name="review" rows="4" minlength="5" maxlength="1200" required></textarea></div><button class="btn btn-primary mt-8" type="submit">Submit verified review</button></form></div>`:''}`;
+  ${status==='paid'&&purchased.length?`<div class="form-card"><h3>Review your purchase</h3><p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Verified buyers can leave one review per product in this order.</p><form id="reviewForm" data-oid="${escapeHTML(order.id)}" data-token="${escapeHTML(order.accessToken)}">${reviewProduct}<div class="field mt-8"><label for="reviewName">Display name</label><input id="reviewName" name="displayName" required maxlength="60" value="${escapeHTML(order.name||'')}"></div><div class="field mt-8"><label for="reviewRating">Rating</label><select id="reviewRating" name="rating" required><option value="">Select a rating</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Poor</option><option value="1">1 — Very poor</option></select></div><div class="field mt-8"><label for="reviewText">Your review</label><textarea id="reviewText" name="review" rows="4" minlength="5" maxlength="1200" required></textarea></div><button class="btn btn-primary mt-8" type="submit">Submit verified review</button></form></div>`:''}`;
 }
 
 function pageContact(){
@@ -1179,10 +1213,10 @@ function pageContact(){
         <div class="form-card">
           <h3 style="margin-bottom:14px;">Send us a message</h3>
           <form id="contactForm">
-            <div class="field mt-8"><label for="cname">Name</label><input id="cname" required placeholder="Your name"></div>
-            <div class="field mt-8"><label for="cemail">Email</label><input id="cemail" type="email" required placeholder="you@email.com"></div>
-            <div class="field mt-8"><label for="cmsg">Message</label><textarea id="cmsg" rows="4" required placeholder="How can we help?"></textarea></div>
-            <button type="submit" class="btn btn-primary btn-block mt-8">Send Message</button>
+            <div class="field mt-8"><label for="cname">Name</label><input id="cname" name="name" required placeholder="Your name"></div>
+            <div class="field mt-8"><label for="cemail">Email</label><input id="cemail" name="email" type="email" required placeholder="you@email.com"></div>
+            <div class="field mt-8"><label for="cmsg">Message</label><textarea id="cmsg" name="message" rows="4" required placeholder="How can we help?"></textarea></div>
+            <button type="submit" class="btn btn-primary btn-block mt-8">Open Email App</button>
           </form>
         </div>
       </div>
@@ -1205,6 +1239,46 @@ function pageAccount(){
       <p style="text-align:center;font-size:11.5px;color:var(--muted);margin-top:6px;">This is a demo store — no real account is created.</p>
     </div>
   </div>`;
+}
+
+function pageAdmin(){
+  if(!adminToken) return `<div class="page-hero"><div class="container"><h1 class="page-title">Store Admin</h1></div></div><div class="section container"><form id="adminLoginForm" class="form-card admin-login"><h2>Sign in to manage MALEE</h2><p>Enter your private admin key. It is never saved in this browser.</p><div class="field"><label for="adminKey">Admin key</label><input id="adminKey" name="adminKey" type="password" autocomplete="current-password" required></div><button class="btn btn-primary mt-8" type="submit">Sign in</button><p id="adminLoginMessage" role="alert"></p></form></div>`;
+  return `<div class="page-hero"><div class="container"><h1 class="page-title">Store Admin</h1></div></div><div class="section container"><div id="adminPanel" aria-live="polite"><p>Loading store tools…</p></div></div>`;
+}
+
+async function adminRequest(path, options={}){
+  const response=await fetch(`${API_BASE}/api/admin/${path}`,{...options,headers:{'Content-Type':'application/json','Authorization':`Bearer ${adminToken}`,...(options.headers||{})}});
+  const body=await response.json();
+  if(!response.ok) throw new Error(body.error||'Admin request failed.');
+  return body;
+}
+
+async function loadAdminDashboard(){
+  const panel=document.getElementById('adminPanel');
+  if(!panel||!adminToken)return;
+  panel.innerHTML='<p>Loading products and reviews…</p>';
+  try{
+    const [products,reviews]=await Promise.all([adminRequest('products'),adminRequest('reviews')]);
+    adminData={products,reviews};
+    renderAdminDashboard();
+  }catch(error){
+    adminToken='';
+    render();
+    const message=document.getElementById('adminLoginMessage');
+    if(message)message.textContent=error.message;
+  }
+}
+
+function adminProductForm(product={}){
+  const editing=Boolean(product.id);
+  return `<form id="adminProductForm" class="form-card" data-id="${Number(product.id||0)}"><div class="admin-form-head"><h2>${editing?'Edit product':'Add a product'}</h2>${editing?'<button class="btn btn-outline btn-sm" type="button" data-action="admin-new-product">Add another</button>':''}</div><div class="form-row"><div class="field"><label for="adminName">Product name</label><input id="adminName" name="name" maxlength="100" required value="${escapeHTML(product.name||'')}"></div><div class="field"><label for="adminCategory">Category</label><input id="adminCategory" name="category" list="adminCategories" pattern="[a-z0-9-]+" required value="${escapeHTML(product.cat||'gadgets')}"><datalist id="adminCategories">${CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</datalist></div></div><div class="form-row"><div class="field"><label for="adminPrice">Price (KSh)</label><input id="adminPrice" name="price" type="number" min="1" step="1" required value="${Number(product.price||'')||''}"></div><div class="field"><label for="adminOldPrice">Previous price (optional)</label><input id="adminOldPrice" name="oldPrice" type="number" min="1" step="1" value="${Number(product.old||'')||''}"></div></div><div class="form-row"><div class="field"><label for="adminStock">Stock</label><input id="adminStock" name="stock" type="number" min="0" step="1" required value="${Number(product.stock||0)}"></div><div class="field"><label for="adminImage">Image path or HTTPS URL</label><input id="adminImage" name="image" maxlength="500" required placeholder="products/item.png" value="${escapeHTML(product.img||'')}"></div></div><div class="field"><label for="adminDescription">Description</label><textarea id="adminDescription" name="description" rows="3" maxlength="700">${escapeHTML(product.desc||'')}</textarea></div><div class="field mt-8"><label for="adminFeatures">Key features (one per line)</label><textarea id="adminFeatures" name="features" rows="4" maxlength="800">${escapeHTML((product.features||[]).join('\n'))}</textarea></div><label class="admin-active"><input type="checkbox" name="active" ${product.active===false?'':'checked'}> Show this product in the shop</label><button class="btn btn-primary mt-8" type="submit">${editing?'Save changes':'Add product'}</button><p class="admin-form-message" role="status"></p></form>`;
+}
+
+function renderAdminDashboard(product){
+  const panel=document.getElementById('adminPanel');
+  if(!panel)return;
+  const current=product||null;
+  panel.innerHTML=`<div class="admin-heading"><div><p class="eyebrow">MALEE STORE</p><h2>Products and reviews</h2></div><button class="btn btn-outline btn-sm" data-action="admin-lock">Sign out</button></div><div class="admin-layout"><div class="admin-catalog"><div class="admin-list-head"><h3>Products</h3><button class="btn btn-primary btn-sm" data-action="admin-new-product">+ Add product</button></div><div class="admin-product-list">${adminData.products.map(p=>`<article class="admin-product"><img src="${escapeHTML(p.img)}" alt=""><div class="admin-product-info"><b>${escapeHTML(p.name)}</b><span>${fmt(p.price)} · Stock ${p.stock} · ${p.active?'Visible':'Hidden'}</span></div><button class="btn btn-outline btn-sm" data-action="admin-edit" data-id="${p.id}">Edit</button></article>`).join('')||'<p>No products yet. Add your first item.</p>'}</div><section class="admin-reviews"><div class="admin-list-head"><h3>Review approvals</h3><span>${adminData.reviews.length} pending</span></div>${adminData.reviews.map(r=>`<article class="admin-review"><div><b>${escapeHTML(r.display_name)}</b> · ${r.rating}/5 · ${escapeHTML(r.product_name||'Product')}</div><p>${escapeHTML(r.review_text)}</p><div class="admin-review-actions"><button class="btn btn-primary btn-sm" data-action="admin-review-publish" data-id="${r.review_id}">Publish</button><button class="btn btn-outline btn-sm" data-action="admin-review-reject" data-id="${r.review_id}">Reject</button></div></article>`).join('')||'<p>No reviews waiting for approval.</p>'}</section></div><div class="admin-editor">${adminProductForm(current||{})}</div></div>`;
 }
 
 function pageNotFound(){
@@ -1232,6 +1306,7 @@ function render(){
   else if(path === '/track') body = pageTrack();
   else if(path === '/contact') body = pageContact();
   else if(path === '/account') body = pageAccount();
+  else if(path === '/admin') body = pageAdmin();
   else body = pageNotFound();
 
   document.getElementById('app').innerHTML = `
@@ -1243,6 +1318,7 @@ function render(){
     <div class="modal-overlay" id="modalOverlay"><div class="modal-box" id="modalBox"></div></div>
   `;
   document.getElementById('main')?.setAttribute('tabindex','-1');
+  if(path==='/admin'&&adminToken) loadAdminDashboard();
 }
 function renderHeaderBits(){
   // lightweight update of cart badges without full re-render
@@ -1273,11 +1349,10 @@ async function placeOrder(form){
   const submitButton=form.querySelector('[type="submit"]');
   if(submitButton){submitButton.disabled=true;submitButton.textContent='Sending M-Pesa prompt…';}
   try{
-    const response=await fetch(`${API_BASE}/api/orders`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,phone:data.phone,county:data.county,town:data.town,address:data.address,quantity:cartCount()})});
+    const response=await fetch(`${API_BASE}/api/orders`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,phone:data.phone,county:data.county,town:data.town,address:data.address,items:cart.map(item=>({id:item.id,qty:item.qty}))})});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||'Could not start M-Pesa payment.');
-    const item=cart[0], product=findProduct(item.id);
-    const order={id:result.orderId,accessToken:result.accessToken,time:Date.now(),total:result.amount,payment:'mpesa',name:data.name,phone:data.phone,status:'pending',items:[{id:item.id,name:product.name,qty:item.qty,price:product.price}]};
+    const order={id:result.orderId,accessToken:result.accessToken,time:Date.now(),total:result.amount,payment:'mpesa',name:data.name,phone:data.phone,status:'pending',items:(result.items||[]).map(item=>({id:item.id,name:item.name,qty:item.quantity,price:item.price,img:item.image}))};
     orders.push(order);
     if(!saveOrders()){orders.pop();throw new Error('Enable browser storage to save your order details.');}
     cart=[];saveCart();
@@ -1295,7 +1370,14 @@ document.addEventListener('click', (e)=>{
   const action = t.dataset.action;
   const id = t.dataset.id;
 
-  if(action==='add-cart'){ addToCart(id,1); }
+  if(action==='admin-lock'){adminToken='';render();}
+  else if(action==='admin-new-product'){renderAdminDashboard();}
+  else if(action==='admin-edit'){const product=adminData.products.find(item=>item.id===Number(id));if(product)renderAdminDashboard(product);}
+  else if(action==='admin-review-publish'||action==='admin-review-reject'){
+    adminRequest(`reviews/${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify({status:action==='admin-review-publish'?'published':'rejected'})})
+      .then(()=>loadAdminDashboard()).catch(error=>toast(error.message,'info'));
+  }
+  else if(action==='add-cart'){ addToCart(id,1); }
   else if(action==='toggle-wish'){ toggleWish(id); }
   else if(action==='open-drawer'){ document.getElementById('drawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('open'); }
   else if(action==='close-drawer'){ document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
@@ -1352,17 +1434,30 @@ document.addEventListener('change', (e)=>{
 });
 
 document.addEventListener('submit', (e)=>{
-  if(e.target.matches('[data-role="search-form"]')){
+  if(e.target.id==='adminLoginForm'){
+    e.preventDefault();
+    const message=document.getElementById('adminLoginMessage');
+    const candidate=e.target.elements.adminKey.value;
+    adminToken=candidate;
+    adminRequest('products').then(()=>{render();}).catch(error=>{adminToken='';if(message)message.textContent=error.message;});
+  }
+  else if(e.target.id==='adminProductForm'){
+    e.preventDefault();
+    if(!e.target.checkValidity()){e.target.reportValidity();return;}
+    const form=e.target, message=form.querySelector('.admin-form-message');
+    const data=Object.fromEntries(new FormData(form).entries());
+    const product={name:data.name,category:data.category,price:Number(data.price),oldPrice:data.oldPrice?Number(data.oldPrice):null,stock:Number(data.stock),image:data.image,description:data.description,features:data.features.split(/\r?\n/).map(value=>value.trim()).filter(Boolean),active:form.elements.active.checked};
+    const existingId=Number(form.dataset.id);
+    adminRequest(existingId?`products/${existingId}`:'products',{method:existingId?'PUT':'POST',body:JSON.stringify(product)})
+      .then(async()=>{await loadCatalog();await loadAdminDashboard();toast(existingId?'Product updated':'Product added','check');})
+      .catch(error=>{if(message)message.textContent=error.message;});
+  }
+  else if(e.target.matches('[data-role="search-form"]')){
     e.preventDefault();
     const q = new FormData(e.target).get('q');
     location.hash = '#/shop?q=' + encodeURIComponent(q||'');
     document.getElementById('drawer')?.classList.remove('open');
     document.getElementById('drawerOverlay')?.classList.remove('open');
-  }
-  else if(e.target.matches('[data-role="newsletter-form"]')){
-    e.preventDefault();
-    toast("Subscribed! Watch out for deals.", 'mail');
-    e.target.reset();
   }
   else if(e.target.id==='checkoutForm'){
     e.preventDefault();
@@ -1371,8 +1466,11 @@ document.addEventListener('submit', (e)=>{
   }
   else if(e.target.id==='contactForm'){
     e.preventDefault();
-    toast("Message sent! We'll reply within 24hrs.", 'mail');
-    e.target.reset();
+    const data=Object.fromEntries(new FormData(e.target).entries());
+    const subject=encodeURIComponent(`MALEE website message from ${data.name}`);
+    const body=encodeURIComponent(`${data.message}\n\nReply to: ${data.email}`);
+    window.location.href=`mailto:hello@malee.co.ke?subject=${subject}&body=${body}`;
+    toast('Your email app is ready. Send the message there.','mail');
   }
   else if(e.target.id==='loginForm'){
     e.preventDefault();
@@ -1389,7 +1487,7 @@ document.addEventListener('submit', (e)=>{
     const form=e.target, button=form.querySelector('[type="submit"]');
     if(button){button.disabled=true;button.textContent='Submitting…';}
     const data=Object.fromEntries(new FormData(form).entries());
-    fetch(`${API_BASE}/api/reviews`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:form.dataset.oid,accessToken:form.dataset.token,productId:7,displayName:data.displayName,rating:Number(data.rating),review:data.review})})
+    fetch(`${API_BASE}/api/reviews`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId:form.dataset.oid,accessToken:form.dataset.token,productId:Number(data.productId),displayName:data.displayName,rating:Number(data.rating),review:data.review})})
       .then(async response=>{const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not submit review.');form.outerHTML=`<p role="status">${escapeHTML(result.message||'Your verified review is awaiting publication.')}</p>`;})
       .catch(error=>{const message=document.createElement('p');message.setAttribute('role','alert');message.textContent=error.message;form.prepend(message);if(button){button.disabled=false;button.textContent='Submit verified review';}});
   }
@@ -1419,7 +1517,7 @@ if('serviceWorker' in navigator){
 }
 
 render();
-loadReviewData();
+loadCatalog().finally(()=>loadReviewData());
 </script>
 </body>
 </html>
