@@ -103,7 +103,7 @@ async function initiateStkPush(env, { phone, amount, orderId, callbackUrl }) {
     PhoneNumber: phone,
     CallBackURL: callbackUrl,
     AccountReference: orderId,
-    TransactionDesc: `MALEE ${PRODUCT.name}`
+    TransactionDesc: 'MALEE LAMP'
   };
   const response = await fetch(`${apiRoot}/mpesa/stkpush/v1/processrequest`, {
     method: 'POST',

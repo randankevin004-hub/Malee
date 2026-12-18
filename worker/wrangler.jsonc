@@ -20,5 +20,28 @@
       "database_id": "f123ed37-2674-477f-8c38-a27692e4e679",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "env": {
+    "production": {
+      "name": "malee-api-production",
+      "preview_urls": false,
+      "vars": {
+        "DARAJA_ENV": "production",
+        "DARAJA_TRANSACTION_TYPE": "CustomerBuyGoodsOnline",
+        "DARAJA_BUSINESS_SHORTCODE": "4465041",
+        "MPESA_TILL_NUMBER": "4802021",
+        "SANDBOX_TEST_AMOUNT": "10",
+        "API_PUBLIC_URL": "https://malee-api-production.ryleekigarde.workers.dev",
+        "ALLOWED_ORIGINS": "https://malee.co.ke,https://www.malee.co.ke"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "malee-orders-production",
+          "database_id": "ebfb7e97-ff53-4820-ab85-9498dcdb5733",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
 }

@@ -576,7 +576,7 @@ const ICO = {
 /* =========================================================
    State + persistence
 ========================================================= */
-const API_BASE='https://malee-api.ryleekigarde.workers.dev';
+const API_BASE='https://malee-api-production.ryleekigarde.workers.dev';
 const KEY_CART='malee_cart', KEY_WISH='malee_wishlist', KEY_ORDERS='malee_orders', KEY_PHONE='malee_checkout_phone';
 let reviewData={};
 function readStored(key, fallback){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback;}catch{return fallback;}}
